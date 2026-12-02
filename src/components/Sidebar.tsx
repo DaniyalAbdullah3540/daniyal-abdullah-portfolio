@@ -63,7 +63,7 @@ export default function Sidebar() {
           {NAV.map((item) => (
             <a key={item.id} href={`#${item.id}`} className={active === item.id ? "active" : ""} aria-label={item.label}>
               <Icon d={item.icon} />
-              <span className="tip">{item.label}</span>
+              <span className="nav-label">{item.label}</span>
             </a>
           ))}
         </nav>

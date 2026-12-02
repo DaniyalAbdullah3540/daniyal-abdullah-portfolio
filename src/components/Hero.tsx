@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
-import { LinkedInIcon } from "@/components/Sidebar";
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -43,11 +42,6 @@ export default function Hero() {
           <div className="btn-row">
             <a className="btn btn-primary" href="#portfolio">View My Work</a>
             <a className="btn btn-outline" href="#contact">Get In Touch</a>
-          </div>
-          <div className="socials">
-            <a className="social-circle" href={portfolio.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <LinkedInIcon />
-            </a>
           </div>
           <div className="stats">
             {portfolio.stats.map((s) => (

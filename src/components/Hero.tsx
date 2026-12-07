@@ -23,12 +23,8 @@ export default function Hero() {
   }, [roleIndex]);
 
   return (
-    <section id="home" className="hero hero-dark">
-      <video className="hero-video" autoPlay muted loop playsInline preload="auto" poster="/hero-poster.jpg" aria-hidden="true">
-        <source src="/hero-bg.mp4" type="video/mp4" />
-      </video>
-      <div className="hero-overlay" aria-hidden="true" />
-      <div className="container hero-content">
+    <section id="home" className="hero">
+      <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}

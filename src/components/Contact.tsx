@@ -16,15 +16,15 @@ export default function Contact() {
           title="Contact"
           intro="Want to work together or just say hello? The best way to reach me is through LinkedIn."
         />
-        <motion.div
-          className="contact-grid"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5 }}
-        >
+        <div className="contact-grid">
           <div className="contact-info">
-            <div className="contact-row">
+            <motion.div
+              className="contact-row"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8 }}
+            >
               <div className="icon">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
@@ -34,8 +34,14 @@ export default function Contact() {
                 <h4>Location</h4>
                 <p>{portfolio.location}</p>
               </div>
-            </div>
-            <div className="contact-row">
+            </motion.div>
+            <motion.div
+              className="contact-row"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, delay: 0.12 }}
+            >
               <div className="icon"><LinkedInIcon /></div>
               <div>
                 <h4>LinkedIn</h4>
@@ -45,8 +51,14 @@ export default function Contact() {
                   </a>
                 </p>
               </div>
-            </div>
-            <div className="contact-row">
+            </motion.div>
+            <motion.div
+              className="contact-row"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, delay: 0.24 }}
+            >
               <div className="icon">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4 0-8 2-8 4.5V20h16v-1.5C20 16 16 14 12 14z" />
@@ -56,11 +68,15 @@ export default function Contact() {
                 <h4>Freelance</h4>
                 <p>Available</p>
               </div>
-            </div>
+            </motion.div>
           </div>
 
-          <form
+          <motion.form
             className="contact-form"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, delay: 0.15 }}
             onSubmit={(e) => {
               e.preventDefault();
               setSubmitted(true);
@@ -80,8 +96,8 @@ export default function Contact() {
                 This form is a demo in the portfolio mock — please reach out via LinkedIn.
               </p>
             )}
-          </form>
-        </motion.div>
+          </motion.form>
+        </div>
       </div>
     </section>
   );

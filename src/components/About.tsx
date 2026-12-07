@@ -14,10 +14,10 @@ export default function About() {
         />
         <motion.div
           className="about-grid"
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.8 }}
         >
           <div className="avatar-box" role="img" aria-label={`${portfolio.name} — initials placeholder`}>
             <span className="initials">{portfolio.initials}</span>

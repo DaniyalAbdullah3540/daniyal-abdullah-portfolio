@@ -14,10 +14,10 @@ export default function Resume() {
         />
         <div className="resume-grid">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.8 }}
           >
             <h3>Summary</h3>
             <div className="timeline">
@@ -40,10 +40,10 @@ export default function Resume() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
           >
             <h3>Professional Experience</h3>
             <div className="timeline">

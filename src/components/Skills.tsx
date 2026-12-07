@@ -17,7 +17,13 @@ export default function Skills() {
         />
         <div className="skills-grid">
           {columns.map((col, ci) => (
-            <div key={ci}>
+            <motion.div
+              key={ci}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, delay: ci * 0.15 }}
+            >
               {col.map((skill) => (
                 <div className="skill" key={skill.name}>
                   <div className="skill-top">
@@ -35,17 +41,23 @@ export default function Skills() {
                   </div>
                 </div>
               ))}
-            </div>
+            </motion.div>
           ))}
         </div>
-        <div className="tools-row">
+        <motion.div
+          className="tools-row"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+        >
           <h3>Tools &amp; Practices</h3>
           <div className="chips">
             {portfolio.tools.map((t) => (
               <span className="chip" key={t}>{t}</span>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -51,48 +51,54 @@ section { scroll-margin-top: 24px; }
 .section-head p { max-width: 720px; margin: 0 auto; color: var(--muted); }
 
 /* ---------- left icon rail ---------- */
-/* Glassy hover-expand rail (approved mockup): icons only at rest; on hover
-   the rail widens and the labels fade/slide in. Desktop only — below 900px
+/* Template-style rail: icons only at rest; hovering ONE icon stretches just
+   that circle into a blue pill with its label inside. No panel, no whole-bar
+   widening. Active section = solid blue circle. Desktop only — below 900px
    the rail is hidden and the hamburger takes over. */
 .rail {
   position: fixed; top: 0; left: 0; bottom: 0; width: var(--rail-width);
-  background: rgba(255, 255, 255, .72);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
-  border-right: 1px solid rgba(255, 255, 255, .6);
-  box-shadow: 0 8px 32px rgba(39, 40, 41, .08);
-  display: flex; flex-direction: column; align-items: stretch;
-  padding: 24px 16px; gap: 8px; z-index: 100; overflow: hidden;
-  transition: width .35s cubic-bezier(.4, 0, .2, 1);
+  background: transparent;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 24px 14px; gap: 8px; z-index: 100; overflow: visible;
 }
-.rail:hover { width: 232px; }
 .rail .rail-logo {
   width: 52px; height: 52px; border-radius: 50%; background: var(--accent);
   color: #fff; display: flex; align-items: center; justify-content: center;
   font-weight: 800; font-size: 18px; margin-bottom: 20px; flex-shrink: 0;
-  align-self: center;
 }
-.rail nav { display: flex; flex-direction: column; gap: 10px; }
+.rail nav { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .rail a {
-  width: 100%; height: 48px; border-radius: 50px; display: flex; align-items: center;
-  justify-content: flex-start; gap: 14px; padding: 0 13px;
-  color: var(--muted); transition: background .25s ease, color .25s ease;
+  width: 56px; height: 56px; border-radius: 50px; display: flex; align-items: center;
+  justify-content: center; gap: 0; padding: 0;
+  background: #eef1f4; color: var(--text);
+  transition: width .3s ease, background .3s ease, color .3s ease, padding .3s ease;
   position: relative; overflow: hidden; white-space: nowrap;
 }
 .rail a svg { width: 22px; height: 22px; flex-shrink: 0; }
-.rail a:hover { color: var(--accent); background: var(--accent-light); }
+.rail a:hover, .rail a:focus-visible {
+  background: var(--accent); color: #fff;
+  justify-content: flex-start; padding: 0 18px 0 17px;
+}
+.rail nav a:nth-child(1):hover, .rail nav a:nth-child(1):focus-visible { width: 134px; }
+.rail nav a:nth-child(2):hover, .rail nav a:nth-child(2):focus-visible { width: 142px; }
+.rail nav a:nth-child(3):hover, .rail nav a:nth-child(3):focus-visible { width: 154px; }
+.rail nav a:nth-child(4):hover, .rail nav a:nth-child(4):focus-visible { width: 174px; }
+.rail nav a:nth-child(5):hover, .rail nav a:nth-child(5):focus-visible { width: 160px; }
+.rail nav a:nth-child(6):hover, .rail nav a:nth-child(6):focus-visible { width: 152px; }
 .rail a.active { background: var(--accent); color: #fff; }
 .rail a .nav-label {
-  font-size: 15px; font-weight: 600; color: var(--heading);
-  opacity: 0; transform: translateX(-8px);
-  transition: opacity .25s ease .05s, transform .25s ease .05s;
+  font-size: 15px; font-weight: 600; color: #fff; margin-left: 12px;
+  opacity: 0; transition: opacity .2s ease .05s;
 }
-.rail:hover a .nav-label { opacity: 1; transform: translateX(0); }
-.rail a.active .nav-label { color: #fff; }
+.rail a:hover .nav-label, .rail a:focus-visible .nav-label { opacity: 1; }
 .rail .rail-social { margin-top: auto; display: flex; justify-content: center; }
-.rail .rail-social a { width: 40px; height: 40px; flex: 0 0 auto; padding: 0; justify-content: center; }
+.rail .rail-social a {
+  width: 48px; height: 48px; flex: 0 0 auto; padding: 0; justify-content: center;
+  background: #eef1f4; color: var(--text);
+}
+.rail .rail-social a:hover { background: var(--accent); color: #fff; }
 @media (prefers-reduced-motion: reduce) {
-  .rail, .rail a .nav-label { transition: none; }
+  .rail a, .rail a .nav-label { transition: none; }
 }
 
 /* ---------- mobile nav ---------- */

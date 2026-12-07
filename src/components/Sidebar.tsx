@@ -58,7 +58,9 @@ export default function Sidebar() {
       </button>
 
       <aside className="rail" aria-label="Main navigation">
-        <div className="rail-logo" title={portfolio.name}>{portfolio.initials}</div>
+        <div className="rail-logo" title={portfolio.name}>
+          <img src="/about-photo.jpg" alt={portfolio.name} />
+        </div>
         <nav>
           {NAV.map((item) => (
             <a key={item.id} href={`#${item.id}`} className={active === item.id ? "active" : ""} aria-label={item.label}>
@@ -78,7 +80,9 @@ export default function Sidebar() {
         <div className="backdrop" onClick={() => setOpen(false)} />
         <div className="panel">
           <button className="close-btn" onClick={() => setOpen(false)} aria-label="Close navigation">×</button>
-          <div className="avatar">{portfolio.initials}</div>
+          <div className="avatar">
+            <img src="/about-photo.jpg" alt={portfolio.name} />
+          </div>
           <h3>{portfolio.name}</h3>
           <p>{portfolio.title}</p>
           <nav>

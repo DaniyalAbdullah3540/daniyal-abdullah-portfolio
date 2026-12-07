@@ -18,6 +18,8 @@ export const portfolio = {
     "Frontend Developer",
     "MERN Stack Developer",
     "React Developer",
+    "Next.js Developer",
+    "Freelancer",
   ],
   linkedin: "https://linkedin.com/in/daniyal-abdullah",
   linkedinLabel: "linkedin.com/in/daniyal-abdullah",

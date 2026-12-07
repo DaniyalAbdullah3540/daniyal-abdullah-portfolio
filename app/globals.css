@@ -66,7 +66,7 @@ section { scroll-margin-top: 24px; }
   color: #fff; display: flex; align-items: center; justify-content: center;
   font-weight: 800; font-size: 18px; margin-bottom: 20px; flex-shrink: 0;
 }
-.rail nav { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.rail nav { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; width: 56px; overflow: visible; }
 .rail a {
   width: 56px; height: 56px; border-radius: 50px; display: flex; align-items: center;
   justify-content: center; gap: 0; padding: 0;

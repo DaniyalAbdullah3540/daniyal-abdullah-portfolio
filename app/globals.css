@@ -87,7 +87,8 @@ section { scroll-margin-top: 24px; }
 .rail nav a:nth-child(6):hover, .rail nav a:nth-child(6):focus-visible { width: 152px; }
 .rail a.active { background: var(--accent); color: #fff; }
 .rail a .nav-label {
-  font-size: 15px; font-weight: 600; color: #fff; margin-left: 12px;
+  position: absolute; left: 51px; top: 50%; transform: translateY(-50%);
+  font-size: 15px; font-weight: 600; color: #fff; white-space: nowrap;
   opacity: 0; transition: opacity .2s ease .05s;
 }
 .rail a:hover .nav-label, .rail a:focus-visible .nav-label { opacity: 1; }

@@ -24,8 +24,9 @@ export default function Hero() {
 
   return (
     <section id="home" className="hero">
-      <div className="container">
+      <div className="container hero-grid">
         <motion.div
+          className="hero-text"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -51,6 +52,14 @@ export default function Hero() {
               </div>
             ))}
           </div>
+        </motion.div>
+        <motion.div
+          className="hero-photo"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+        >
+          <img src="/hero-photo.jpg" alt="Daniyal Abdullah at Superior University" />
         </motion.div>
       </div>
     </section>

@@ -19,9 +19,8 @@ export default function About() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.8 }}
         >
-          <div className="avatar-box" role="img" aria-label={`${portfolio.name} — initials placeholder`}>
-            <span className="initials">{portfolio.initials}</span>
-            <span className="name">{portfolio.name}</span>
+          <div className="about-photo">
+            <img src="/about-photo.jpg" alt="Daniyal Abdullah" />
           </div>
           <div className="about-text">
             <p>{portfolio.about.intro}</p>

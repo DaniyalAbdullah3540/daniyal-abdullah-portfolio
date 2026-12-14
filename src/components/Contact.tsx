@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import SectionHeading from "@/components/SectionHeading";
@@ -16,6 +16,13 @@ function WhatsAppIcon() {
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "demo">("idle");
+
+  // Success note shows for 3 seconds, then removes itself.
+  useEffect(() => {
+    if (status !== "sent") return;
+    const t = setTimeout(() => setStatus("idle"), 3000);
+    return () => clearTimeout(t);
+  }, [status]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

@@ -321,6 +321,8 @@ section { scroll-margin-top: 24px; }
   background: #fff8e1; border: 1px solid #ffe082; color: #7a5c00;
   padding: 14px 18px; border-radius: 10px; font-size: 14px;
 }
+.form-note.success { background: #e8f7ee; border-color: #a9dfc0; color: #146c2e; }
+.form-note.error { background: #fdecec; border-color: #f5b5b5; color: #a11; }
 
 /* ---------- footer ---------- */
 .footer { background: var(--bg-soft); border-top: 1px solid var(--border); text-align: center; padding: 40px 24px; }

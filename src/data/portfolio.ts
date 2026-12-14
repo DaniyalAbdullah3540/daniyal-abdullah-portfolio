@@ -23,6 +23,13 @@ export const portfolio = {
   ],
   linkedin: "https://linkedin.com/in/daniyal-abdullah",
   linkedinLabel: "linkedin.com/in/daniyal-abdullah",
+  phone: "0323 8846014",
+  phoneHref: "tel:+923238846014",
+  whatsapp:
+    "https://wa.me/923238846014?text=Hello%20Daniyal%2C%20I%20saw%20your%20portfolio%20and%20I%20want%20to%20discuss%20a%20project%20with%20you.",
+  // Formspree endpoint (https://formspree.io/f/xxxxxxxx) — paste the form ID
+  // here after creating the form; empty = form shows the interim note.
+  formspreeEndpoint: "",
 
   summary:
     "Full Stack Developer with 1+ year of professional frontend experience and hands-on MERN stack project development. Skilled in React.js, Next.js, JavaScript, Node.js, Express.js, MongoDB, Redux Toolkit, Tailwind CSS, REST APIs, and JWT authentication. Experienced in responsive UI development, API integration, CRUD workflows, and building end-to-end web applications.",

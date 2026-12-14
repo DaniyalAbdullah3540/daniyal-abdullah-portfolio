@@ -308,15 +308,9 @@ section { scroll-margin-top: 24px; }
 .contact-row .icon svg { width: 22px; height: 22px; }
 .contact-row h4 { font-size: 17px; margin-bottom: 2px; }
 .contact-row p { font-size: 15px; }
-/* WhatsApp green: solid green icon circle + green chat pill */
+/* WhatsApp green icon circle in the contact row */
 .contact-row .icon.wa { background: #25D366; color: #fff; }
 .contact-row .icon.wa:hover { background: #1eb856; color: #fff; }
-.wa-chat-btn {
-  display: inline-block; margin-left: 10px; padding: 4px 14px; border-radius: 50px;
-  background: #25D366; color: #fff; font-weight: 600; font-size: 14px;
-  transition: background .25s ease;
-}
-.wa-chat-btn:hover { background: #1eb856; color: #fff; }
 .contact-form { display: flex; flex-direction: column; gap: 16px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
@@ -354,13 +348,13 @@ section { scroll-margin-top: 24px; }
 .wa-float:hover { background: #1eb856; color: #fff; transform: translateY(-2px); }
 .wa-float svg { width: 30px; height: 30px; }
 .scroll-float {
-  width: 48px; height: 48px; border-radius: 50%; background: #111;
-  border: 1.5px solid #c9a227; color: #e8c766; cursor: pointer;
+  width: 48px; height: 48px; border-radius: 50%; background: var(--accent);
+  border: none; color: #fff; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
-  transition: transform .25s ease;
+  box-shadow: 0 8px 20px rgba(5, 99, 187, .4);
+  transition: transform .25s ease, background .25s ease;
 }
-.scroll-float:hover { transform: translateY(-2px); }
+.scroll-float:hover { background: var(--accent-dark); transform: translateY(-2px); }
 .scroll-float svg { width: 22px; height: 22px; transition: transform .35s ease; }
 .scroll-float.up svg { transform: rotate(180deg); }
 @media (max-width: 600px) {

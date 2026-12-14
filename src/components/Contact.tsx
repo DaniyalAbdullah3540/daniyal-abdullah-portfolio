@@ -113,14 +113,6 @@ export default function Contact() {
                 <h4>Phone / WhatsApp</h4>
                 <p>
                   <a href={portfolio.phoneHref}>{portfolio.phone}</a>
-                  <a
-                    className="wa-chat-btn"
-                    href={portfolio.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Chat on WhatsApp
-                  </a>
                 </p>
               </div>
             </motion.div>

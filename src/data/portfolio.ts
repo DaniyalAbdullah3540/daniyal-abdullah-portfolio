@@ -29,7 +29,7 @@ export const portfolio = {
 
   about: {
     intro:
-      "I'm a Full Stack Developer based in Lahore, Pakistan, currently working as a Frontend Developer at Xeven Solutions. I build responsive, end-to-end web applications with the MERN stack — from clean React interfaces to REST APIs and MongoDB-backed workflows.",
+      "I'm a Full Stack Developer and Freelancer based in Lahore, Pakistan, currently working as a Frontend Developer at Xeven Solutions. I build responsive, end-to-end web applications with the MERN stack — from clean React interfaces to REST APIs and MongoDB-backed workflows.",
     details: [
       { label: "Location", value: "Lahore, Pakistan" },
       { label: "Degree", value: "BS Computer Science (in progress)" },

@@ -93,7 +93,7 @@ export default function Contact() {
               transition={{ duration: 0.8, delay: 0.24 }}
             >
               <a
-                className="icon"
+                className="icon wa"
                 href={portfolio.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -106,8 +106,12 @@ export default function Contact() {
                 <h4>Phone / WhatsApp</h4>
                 <p>
                   <a href={portfolio.phoneHref}>{portfolio.phone}</a>
-                  {" · "}
-                  <a href={portfolio.whatsapp} target="_blank" rel="noopener noreferrer">
+                  <a
+                    className="wa-chat-btn"
+                    href={portfolio.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     Chat on WhatsApp
                   </a>
                 </p>

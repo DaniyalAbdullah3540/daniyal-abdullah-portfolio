@@ -102,9 +102,14 @@ export default function Services() {
       const vh = window.innerHeight;
       const cards = section.querySelectorAll<HTMLElement>("[data-service-card]");
       const lastCard = cards[cards.length - 1];
+      const contact = document.querySelector("#contact");
+      const contactTop = contact
+        ? contact.getBoundingClientRect().top
+        : Number.POSITIVE_INFINITY;
       setPillVisible(
         rect.top < vh * 0.6 &&
-          lastCard.getBoundingClientRect().bottom > vh * 0.49
+          lastCard.getBoundingClientRect().bottom > vh * 0.49 &&
+          contactTop > vh * 0.9
       );
 
       let current = 0;

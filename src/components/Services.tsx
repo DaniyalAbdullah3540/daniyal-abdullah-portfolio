@@ -6,6 +6,7 @@ import {
   useMotionTemplate,
   useScroll,
   useTransform,
+  type MotionValue,
 } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import SectionHeading from "@/components/SectionHeading";
@@ -23,77 +24,75 @@ function StackCard({
   service,
   index,
   total,
+  progress,
 }: {
   service: (typeof portfolio.services)[number];
   index: number;
   total: number;
+  progress: MotionValue<number>;
 }) {
-  const slotRef = useRef<HTMLDivElement>(null);
   const isLast = index === total - 1;
-
-  // As this card's slot scrolls past, the next card rises over it:
-  // shrink + dim the covered card (last card stays full size).
-  const { scrollYProgress } = useScroll({
-    target: slotRef,
-    offset: ["start start", "end start"],
-  });
+  // As later cards stack over this one, shrink + dim it a little more
+  // for each card above it (deck-of-cards look). Last card stays full.
+  const depth = total - 1 - index;
   const scale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    isLast ? [1, 1] : [1, 0.93]
+    progress,
+    [index / total, 1],
+    [1, 1 - depth * 0.035]
   );
   const brightness = useTransform(
-    scrollYProgress,
-    [0, 1],
-    isLast ? [1, 1] : [1, 0.92]
+    progress,
+    [index / total, 1],
+    [1, 1 - depth * 0.03]
   );
   const filter = useMotionTemplate`brightness(${brightness})`;
 
   return (
-    <div
-      ref={slotRef}
-      className={`service-slot${isLast ? " last" : ""}`}
-      data-service-slot={index}
+    <motion.div
+      className={`service-stack-card${isLast ? " last" : ""}`}
+      data-service-card={index}
+      style={{
+        scale,
+        filter,
+        zIndex: index + 1,
+        top: `calc(var(--stack-top) + ${index * 12}px)`,
+      }}
     >
-      <motion.div
-        className="service-stack-card"
-        style={{
-          scale,
-          filter,
-          zIndex: index + 1,
-          top: `calc(var(--stack-top) + ${index * 12}px)`,
-        }}
-      >
-        <div className="service-num">
-          {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-        </div>
-        <div className="service-icon">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            aria-hidden="true"
-          >
-            <path
-              d={ICONS[index % ICONS.length]}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-        <h3>{service.title}</h3>
-        <p>{service.description}</p>
-      </motion.div>
-    </div>
+      <div className="service-num">
+        {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+      </div>
+      <div className="service-icon">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          aria-hidden="true"
+        >
+          <path
+            d={ICONS[index % ICONS.length]}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
+      <h3>{service.title}</h3>
+      <p>{service.description}</p>
+    </motion.div>
   );
 }
 
 export default function Services() {
   const sectionRef = useRef<HTMLElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [pillVisible, setPillVisible] = useState(false);
   const total = portfolio.services.length;
+
+  const { scrollYProgress } = useScroll({
+    target: stackRef,
+    offset: ["start start", "end end"],
+  });
 
   useEffect(() => {
     const onScroll = () => {
@@ -103,10 +102,10 @@ export default function Services() {
       const vh = window.innerHeight;
       setPillVisible(rect.top < vh * 0.6 && rect.bottom > vh * 0.4);
 
-      const slots = section.querySelectorAll<HTMLElement>("[data-service-slot]");
+      const cards = section.querySelectorAll<HTMLElement>("[data-service-card]");
       let current = 0;
-      slots.forEach((slot, i) => {
-        if (slot.getBoundingClientRect().top <= vh * 0.45) current = i;
+      cards.forEach((card, i) => {
+        if (card.getBoundingClientRect().top <= vh * 0.45) current = i;
       });
       setActive(current);
     };
@@ -126,13 +125,14 @@ export default function Services() {
           title="Services"
           intro="What I can build for you — grounded in the work I've already done on real full-stack projects."
         />
-        <div className="services-stack">
+        <div className="services-stack" ref={stackRef}>
           {portfolio.services.map((service, i) => (
             <StackCard
               key={service.title}
               service={service}
               index={i}
               total={total}
+              progress={scrollYProgress}
             />
           ))}
         </div>

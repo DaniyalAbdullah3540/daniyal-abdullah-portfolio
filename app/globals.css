@@ -286,16 +286,16 @@ section { scroll-margin-top: 24px; }
 :root { --stack-top: 84px; }
 @media (max-width: 900px) { :root { --stack-top: 72px; } }
 .services-stack { max-width: 760px; margin: 0 auto; }
-.service-slot { min-height: 82vh; }
-.service-slot.last { min-height: 0; }
 .service-stack-card {
   position: sticky;
+  margin-bottom: 55vh;
   background: #fff; border: 1px solid var(--border); border-radius: 20px;
   padding: 44px 40px; min-height: 340px; width: 100%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; transform-origin: center top;
   box-shadow: 0 18px 44px rgba(39, 40, 41, .12);
 }
+.service-stack-card.last { margin-bottom: 0; }
 .service-num {
   color: var(--accent); font-weight: 700; font-size: 13px;
   letter-spacing: 2px; margin-bottom: 16px;

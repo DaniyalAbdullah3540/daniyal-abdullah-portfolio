@@ -100,9 +100,13 @@ export default function Services() {
       if (!section) return;
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight;
-      setPillVisible(rect.top < vh * 0.6 && rect.bottom > vh * 0.4);
-
       const cards = section.querySelectorAll<HTMLElement>("[data-service-card]");
+      const lastCard = cards[cards.length - 1];
+      setPillVisible(
+        rect.top < vh * 0.6 &&
+          lastCard.getBoundingClientRect().bottom > vh * 0.42
+      );
+
       let current = 0;
       cards.forEach((card, i) => {
         if (card.getBoundingClientRect().top <= vh * 0.45) current = i;

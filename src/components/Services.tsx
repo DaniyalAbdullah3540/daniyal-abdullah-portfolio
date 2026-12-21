@@ -104,7 +104,7 @@ export default function Services() {
       const lastCard = cards[cards.length - 1];
       setPillVisible(
         rect.top < vh * 0.6 &&
-          lastCard.getBoundingClientRect().bottom > vh * 0.42
+          lastCard.getBoundingClientRect().bottom > vh * 0.49
       );
 
       let current = 0;

@@ -285,7 +285,8 @@ section { scroll-margin-top: 24px; }
    and dim via framer-motion in Services.tsx. */
 :root { --stack-top: 84px; }
 @media (max-width: 900px) { :root { --stack-top: 72px; } }
-.services-stack { max-width: 760px; margin: 0 auto; padding-bottom: 40vh; }
+.services-stack { max-width: 760px; margin: 0 auto; }
+.services-stack-spacer { height: 40vh; }
 .service-stack-card {
   position: sticky;
   margin-bottom: 55vh;

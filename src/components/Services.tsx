@@ -135,6 +135,7 @@ export default function Services() {
               progress={scrollYProgress}
             />
           ))}
+          <div className="services-stack-spacer" aria-hidden="true" />
         </div>
       </div>
       <div

@@ -1,6 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useMotionTemplate,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import SectionHeading from "@/components/SectionHeading";
 
@@ -13,34 +19,129 @@ const ICONS = [
   "M5 3h14v18H5zM8 7h8M8 11h8M8 15h5",
 ];
 
-export default function Services() {
+function StackCard({
+  service,
+  index,
+  total,
+}: {
+  service: (typeof portfolio.services)[number];
+  index: number;
+  total: number;
+}) {
+  const slotRef = useRef<HTMLDivElement>(null);
+  const isLast = index === total - 1;
+
+  // As this card's slot scrolls past, the next card rises over it:
+  // shrink + dim the covered card (last card stays full size).
+  const { scrollYProgress } = useScroll({
+    target: slotRef,
+    offset: ["start start", "end start"],
+  });
+  const scale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    isLast ? [1, 1] : [1, 0.93]
+  );
+  const brightness = useTransform(
+    scrollYProgress,
+    [0, 1],
+    isLast ? [1, 1] : [1, 0.92]
+  );
+  const filter = useMotionTemplate`brightness(${brightness})`;
+
   return (
-    <section id="services" className="section">
+    <div
+      ref={slotRef}
+      className={`service-slot${isLast ? " last" : ""}`}
+      data-service-slot={index}
+    >
+      <motion.div
+        className="service-stack-card"
+        style={{
+          scale,
+          filter,
+          zIndex: index + 1,
+          top: `calc(var(--stack-top) + ${index * 12}px)`,
+        }}
+      >
+        <div className="service-num">
+          {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+        </div>
+        <div className="service-icon">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
+            <path
+              d={ICONS[index % ICONS.length]}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+        <h3>{service.title}</h3>
+        <p>{service.description}</p>
+      </motion.div>
+    </div>
+  );
+}
+
+export default function Services() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  const [pillVisible, setPillVisible] = useState(false);
+  const total = portfolio.services.length;
+
+  useEffect(() => {
+    const onScroll = () => {
+      const section = sectionRef.current;
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      setPillVisible(rect.top < vh * 0.6 && rect.bottom > vh * 0.4);
+
+      const slots = section.querySelectorAll<HTMLElement>("[data-service-slot]");
+      let current = 0;
+      slots.forEach((slot, i) => {
+        if (slot.getBoundingClientRect().top <= vh * 0.45) current = i;
+      });
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  return (
+    <section id="services" className="section" ref={sectionRef}>
       <div className="container">
         <SectionHeading
           title="Services"
           intro="What I can build for you — grounded in the work I've already done on real full-stack projects."
         />
-        <div className="services-grid">
+        <div className="services-stack">
           {portfolio.services.map((service, i) => (
-            <motion.div
-              className="service-card"
+            <StackCard
               key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: (i % 3) * 0.12 }}
-            >
-              <div className="service-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                  <path d={ICONS[i % ICONS.length]} strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-            </motion.div>
+              service={service}
+              index={i}
+              total={total}
+            />
           ))}
         </div>
+      </div>
+      <div
+        className={`services-progress${pillVisible ? " show" : ""}`}
+        aria-hidden="true"
+      >
+        {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
       </div>
     </section>
   );
